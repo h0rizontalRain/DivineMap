@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>map/index.html</file>
+        <file>map/map.css</file>
+        <file>map/map.js</file>
+    </qresource>
+</RCC>

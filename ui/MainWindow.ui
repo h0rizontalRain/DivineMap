@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1360</width>
+    <height>820</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>DivineMap</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="centralLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QSplitter" name="splitter">
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+      <widget class="QWidget" name="leftPane">
+       <property name="minimumSize">
+        <size>
+         <width>300</width>
+         <height>0</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="leftLayout">
+        <item>
+         <widget class="QGroupBox" name="externalSearchGroup">
+          <property name="title">
+           <string>外部搜索</string>
+          </property>
+          <layout class="QVBoxLayout" name="externalSearchLayout">
+           <item>
+            <layout class="QHBoxLayout" name="externalSearchInputLayout">
+             <item>
+              <widget class="QLineEdit" name="externalSearchEdit">
+               <property name="placeholderText">
+                <string>关键词</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="externalSearchButton">
+               <property name="text">
+                <string>搜索</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QTableWidget" name="candidateList">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>120</height>
+              </size>
+             </property>
+             <property name="editTriggers">
+              <set>QAbstractItemView::NoEditTriggers</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="addCandidateButton">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+             <property name="text">
+              <string>添加选中候选</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="libraryGroup">
+          <property name="title">
+           <string>地点库</string>
+          </property>
+          <layout class="QVBoxLayout" name="libraryCheckLayout"/>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="filterGroup">
+          <property name="title">
+           <string>筛选</string>
+          </property>
+          <layout class="QFormLayout" name="filterLayout">
+           <item row="0" column="0">
+            <widget class="QLabel" name="categoryFilterLabel">
+             <property name="text">
+              <string>分类</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QComboBox" name="categoryFilter"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="statusFilterLabel">
+             <property name="text">
+              <string>状态</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QComboBox" name="statusFilter"/>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="localSearchLabel">
+             <property name="text">
+              <string>本地搜索</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLineEdit" name="localSearchEdit">
+             <property name="placeholderText">
+              <string>名称、地址、备注</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QCheckBox" name="viewportOnlyCheck">
+             <property name="text">
+              <string>仅显示当前视口列表</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="emptyListLabel">
+          <property name="text">
+           <string>没有匹配的地点</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="placeList">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWebEngineView" name="mapView" native="true">
+       <property name="minimumSize">
+        <size>
+         <width>520</width>
+         <height>0</height>
+        </size>
+       </property>
+      </widget>
+      <widget class="QWidget" name="rightPane">
+       <property name="minimumSize">
+        <size>
+         <width>320</width>
+         <height>0</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="rightLayout">
+        <item>
+         <widget class="QStackedWidget" name="detailStack">
+          <widget class="QWidget" name="emptyDetailPage">
+           <layout class="QVBoxLayout" name="emptyDetailLayout">
+            <item>
+             <spacer name="emptyTopSpacer">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="emptyDetailLabel">
+              <property name="text">
+               <string>选择或创建一个地点</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="emptyBottomSpacer">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="formPage">
+           <layout class="QVBoxLayout" name="formPageLayout">
+            <item>
+             <layout class="QFormLayout" name="detailFormLayout">
+              <item row="0" column="0">
+               <widget class="QLabel" name="nameLabel">
+                <property name="text">
+                 <string>名称</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="nameEdit"/>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="libraryLabel">
+                <property name="text">
+                 <string>地点库</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QComboBox" name="libraryEdit"/>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="categoryLabel">
+                <property name="text">
+                 <string>分类</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QComboBox" name="categoryEdit"/>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="statusLabel">
+                <property name="text">
+                 <string>状态</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QComboBox" name="statusEdit"/>
+              </item>
+              <item row="4" column="0">
+               <widget class="QLabel" name="addressLabel">
+                <property name="text">
+                 <string>地址</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="QLineEdit" name="addressEdit"/>
+              </item>
+              <item row="5" column="0">
+               <widget class="QLabel" name="longitudeLabel">
+                <property name="text">
+                 <string>经度</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <widget class="QLineEdit" name="longitudeEdit"/>
+              </item>
+              <item row="6" column="0">
+               <widget class="QLabel" name="latitudeLabel">
+                <property name="text">
+                 <string>纬度</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <widget class="QLineEdit" name="latitudeEdit"/>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QTextEdit" name="noteEdit">
+              <property name="placeholderText">
+               <string>备注</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QGridLayout" name="detailButtonLayout">
+              <item row="0" column="0">
+               <widget class="QPushButton" name="saveButton">
+                <property name="text">
+                 <string>保存</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QPushButton" name="cancelButton">
+                <property name="text">
+                 <string>取消</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="2">
+               <widget class="QPushButton" name="refreshAddressButton">
+                <property name="text">
+                 <string>刷新地址</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QPushButton" name="editButton">
+                <property name="text">
+                 <string>编辑</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QPushButton" name="deleteButton">
+                <property name="text">
+                 <string>删除</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="2">
+               <widget class="QPushButton" name="locateButton">
+                <property name="text">
+                 <string>定位</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0" colspan="3">
+               <widget class="QPushButton" name="adjustButton">
+                <property name="text">
+                 <string>调整位置</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <widget class="QMenu" name="fileMenu">
+    <property name="title">
+     <string>文件</string>
+    </property>
+    <addaction name="addManualAction"/>
+    <addaction name="addCenterAction"/>
+    <addaction name="separator"/>
+    <addaction name="exportCsvAction"/>
+    <addaction name="exportJsonAction"/>
+   </widget>
+   <widget class="QMenu" name="manageMenu">
+    <property name="title">
+     <string>管理</string>
+    </property>
+    <addaction name="libraryAction"/>
+    <addaction name="categoryAction"/>
+    <addaction name="settingsAction"/>
+   </widget>
+   <widget class="QMenu" name="viewMenu">
+    <property name="title">
+     <string>视图</string>
+    </property>
+    <addaction name="refreshAction"/>
+   </widget>
+   <addaction name="fileMenu"/>
+   <addaction name="manageMenu"/>
+   <addaction name="viewMenu"/>
+  </widget>
+  <widget class="QToolBar" name="mainToolBar">
+   <property name="windowTitle">
+    <string>工具栏</string>
+   </property>
+   <addaction name="addManualAction"/>
+   <addaction name="addCenterAction"/>
+   <addaction name="refreshAction"/>
+   <addaction name="settingsAction"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="addManualAction">
+   <property name="text">
+    <string>手动添加</string>
+   </property>
+  </action>
+  <action name="addCenterAction">
+   <property name="text">
+    <string>从地图中心添加</string>
+   </property>
+  </action>
+  <action name="exportCsvAction">
+   <property name="text">
+    <string>导出 CSV</string>
+   </property>
+  </action>
+  <action name="exportJsonAction">
+   <property name="text">
+    <string>导出 JSON 备份</string>
+   </property>
+  </action>
+  <action name="settingsAction">
+   <property name="text">
+    <string>设置</string>
+   </property>
+  </action>
+  <action name="libraryAction">
+   <property name="text">
+    <string>地点库</string>
+   </property>
+  </action>
+  <action name="categoryAction">
+   <property name="text">
+    <string>分类</string>
+   </property>
+  </action>
+  <action name="refreshAction">
+   <property name="text">
+    <string>刷新</string>
+   </property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>QWebEngineView</class>
+   <extends>QWidget</extends>
+   <header>QWebEngineView</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

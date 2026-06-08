@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SettingsDialog</class>
+ <widget class="QDialog" name="SettingsDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>560</width>
+    <height>420</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>设置</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <widget class="QWidget" name="amapTab">
+      <attribute name="title">
+       <string>高德</string>
+      </attribute>
+      <layout class="QFormLayout" name="amapLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="jsKeyLabel">
+         <property name="text">
+          <string>JS API Key</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="jsKeyEdit"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="jsSecurityLabel">
+         <property name="text">
+          <string>JS 安全密钥</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="jsSecurityEdit"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="webServiceKeyLabel">
+         <property name="text">
+          <string>Web Service Key</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="webServiceKeyEdit"/>
+       </item>
+       <item row="3" column="1">
+        <layout class="QHBoxLayout" name="testLayout">
+         <item>
+          <widget class="QPushButton" name="testWebServiceButton">
+           <property name="text">
+            <string>测试 Web Service Key</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="testResultLabel">
+           <property name="text">
+            <string/>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="mapTab">
+      <attribute name="title">
+       <string>地图</string>
+      </attribute>
+      <layout class="QFormLayout" name="mapLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="defaultCityLabel">
+         <property name="text">
+          <string>默认城市</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="defaultCityEdit"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="defaultZoomLabel">
+         <property name="text">
+          <string>默认缩放</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QSpinBox" name="defaultZoomSpin">
+         <property name="minimum">
+          <number>3</number>
+         </property>
+         <property name="maximum">
+          <number>18</number>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QCheckBox" name="restoreViewportCheck">
+         <property name="text">
+          <string>启动时恢复上次视口</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="storageTab">
+      <attribute name="title">
+       <string>存储</string>
+      </attribute>
+      <layout class="QFormLayout" name="storageLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="databasePathLabel">
+         <property name="text">
+          <string>数据库路径</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <layout class="QHBoxLayout" name="databasePathLayout">
+         <item>
+          <widget class="QLineEdit" name="databasePathEdit"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="browseDatabaseButton">
+           <property name="text">
+            <string>浏览</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="settingsFileLabel">
+         <property name="text">
+          <string>设置文件</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLabel" name="settingsPathLabel">
+         <property name="text">
+          <string/>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
