@@ -84,6 +84,47 @@ set_target_properties(DivineMap PROPERTIES
     OUTPUT_NAME DivineMap
 )
 
+if(WIN32)
+    get_filename_component(QT_ROOT_DIR "${Qt5_DIR}/../../.." ABSOLUTE)
+    find_program(WINDEPLOYQT_EXECUTABLE
+        NAMES windeployqt windeployqt.exe
+        HINTS "${QT_ROOT_DIR}/bin"
+    )
+    find_program(MAKENSIS_EXECUTABLE
+        NAMES makensis makensis.exe
+        HINTS
+            "C:/Program Files (x86)/NSIS"
+            "C:/Program Files/NSIS"
+    )
+
+    if(NOT WINDEPLOYQT_EXECUTABLE)
+        message(WARNING "windeployqt was not found. The PACKAGE target will fail until Qt deployment tools are available.")
+    endif()
+    if(NOT MAKENSIS_EXECUTABLE)
+        message(WARNING "makensis was not found. Install NSIS or add makensis.exe to PATH before building the PACKAGE target.")
+    endif()
+
+    set(DIVINEMAP_PACKAGE_STAGE_DIR "${CMAKE_BINARY_DIR}/package/$<CONFIG>/stage")
+    set(DIVINEMAP_PACKAGE_OUTPUT_DIR "${CMAKE_BINARY_DIR}")
+
+    add_custom_target(PACKAGE
+        COMMAND "${CMAKE_COMMAND}"
+            "-DDIVINEMAP_STAGE_DIR=${DIVINEMAP_PACKAGE_STAGE_DIR}"
+            "-DDIVINEMAP_OUTPUT_DIR=${DIVINEMAP_PACKAGE_OUTPUT_DIR}"
+            "-DDIVINEMAP_SOURCE_EXE=$<TARGET_FILE:DivineMap>"
+            "-DDIVINEMAP_WINDEPLOYQT=${WINDEPLOYQT_EXECUTABLE}"
+            "-DDIVINEMAP_MAKENSIS=${MAKENSIS_EXECUTABLE}"
+            "-DDIVINEMAP_NSIS_SCRIPT=${CMAKE_CURRENT_SOURCE_DIR}/cmake/DivineMapInstaller.nsi"
+            "-DDIVINEMAP_VERSION=${PROJECT_VERSION}"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/PackageDivineMap.cmake"
+        DEPENDS DivineMap
+        BYPRODUCTS "${CMAKE_BINARY_DIR}/DivineMap-${PROJECT_VERSION}-Setup.exe"
+        COMMENT "Building DivineMap NSIS installer"
+        VERBATIM
+        USES_TERMINAL
+    )
+endif()
+
 enable_testing()
 
 function(add_divinemap_test target source)
